@@ -188,6 +188,10 @@
   <div class="tabs" role="tablist">
     <button class="tab active" id="tabA1" role="tab" aria-selected="true">A1</button>
     <button class="tab" id="tabA2" role="tab" aria-selected="false">A2</button>
+    <button class="tab" id="tabB1" role="tab" aria-selected="false">B1</button>
+    <button class="tab" id="tabB2" role="tab" aria-selected="false">B2</button>
+    <button class="tab" id="tabC1" role="tab" aria-selected="false">C1</button>
+    <button class="tab" id="tabC2" role="tab" aria-selected="false">C2</button>
   </div>
 
   <div class="notice" id="notice"></div>
@@ -246,9 +250,13 @@
 "use strict";
 
 const DATA = {A1: [], A2: []};
-const G = {A1:[], A2:[]};
+const G = {A1:[], A2:[], B1:[], B2:[], C1:[], C2:[]};
 function g1(en,tr){ G.A1.push({en,tr}); }
 function g2(en,tr){ G.A2.push({en,tr}); }
+function g3(en,tr){ G.B1.push({en,tr}); }
+function g4(en,tr){ G.B2.push({en,tr}); }
+function g5(en,tr){ G.C1.push({en,tr}); }
+function g6(en,tr){ G.C2.push({en,tr}); }
 function capTR(s){ return s.charAt(0).toLocaleUpperCase("tr") + s.slice(1); }
 (function buildA1(){
   const foods=[["las manzanas","gustan","elmaları"],["las naranjas","gustan","portakalları"],["los plátanos","gustan","muzları"],["el té","gusta","çayı"],["el café","gusta","kahveyi"],["la leche","gusta","sütü"],["el queso","gusta","peyniri"],["el pan","gusta","ekmeği"],["el pescado","gusta","balığı"],["el pollo","gusta","tavuğu"],["el arroz","gusta","pilavı"],["la sopa","gusta","çorbayı"],["el chocolate","gusta","çikolatayı"],["el helado","gusta","dondurmayı"],["la ensalada","gusta","salatayı"]];
@@ -413,6 +421,158 @@ function capTR(s){ return s.charAt(0).toLocaleUpperCase("tr") + s.slice(1); }
   }));
   [["¿Puedo probármelo?","Bunu deneyebilir miyim?"],["¿Lo tienen en una talla más grande?","Bunun daha büyük bedeni var mı?"],["Solo estoy mirando, gracias.","Sadece bakıyorum, teşekkürler."],["La cuenta, por favor.","Hesap, lütfen."],["¿Está libre este asiento?","Bu koltuk boş mu?"],["¿Puedo pagar con tarjeta?","Kartla ödeyebilir miyim?"],["¿Qué me recomienda?","Ne önerirsiniz?"],["La comida estaba deliciosa.","Yemek çok lezzetliydi."],["Quisiera reservar una mesa.","Bir masa ayırtmak istiyorum."],["¿Cuánto cuesta?","Bu ne kadar tutuyor?"],["Es demasiado caro para mí.","Benim için çok pahalı."],["¿A qué hora sale el autobús?","Otobüs saat kaçta kalkıyor?"],["¿Dónde puedo comprar un billete?","Nereden bilet alabilirim?"],["¿El desayuno está incluido?","Kahvaltı dahil mi?"],["Tengo una reserva.","Rezervasyonum var."],["¿Puede llamarme un taxi?","Bana bir taksi çağırabilir misiniz?"],["¿Está lejos la playa?","Plaj uzak mı?"],["He perdido mi pasaporte.","Pasaportumu kaybettim."],["¡Buen viaje!","İyi yolculuklar!"],["Me duele la cabeza.","Başım ağrıyor."],["Me siento mal.","Kendimi kötü hissediyorum."],["Tengo que ver a un médico.","Doktora görünmem gerekiyor."],["¡Que te mejores!","Geçmiş olsun!"],["Me duele la garganta.","Boğazım ağrıyor."],["Anoche dormí mal.","Dün gece kötü uyudum."],["Pareces cansado.","Yorgun görünüyorsun."],["¡Hasta la próxima semana!","Gelecek hafta görüşürüz!"],["Te llamo más tarde.","Seni sonra ararım."],["No te preocupes, todo saldrá bien.","Merak etme, her şey yoluna girecek."],["¿Puedes repetir, por favor?","Tekrar eder misin, lütfen?"],["¿Qué significa esta palabra?","Bu kelime ne anlama geliyor?"],["¿Cómo se dice esto en español?","Bunu İspanyolca nasıl söylersin?"],["Estoy de acuerdo contigo.","Sana katılıyorum."],["Es una buena idea.","Bu iyi bir fikir."],["No pasa nada.","Önemli değil."],["Tengo muchas ganas de que llegue el fin de semana.","Hafta sonunu dört gözle bekliyorum."],["¿Qué hiciste ayer?","Dün ne yaptın?"],["Ahora mismo voy.","Hemen geliyorum."],["Dividamos la cuenta.","Hesabı bölüşelim."],["Surgió un imprevisto.","Bir şey çıktı."]].forEach(([es,tr])=>g2(es,tr));
 })();
+// ---- B1: orta seviye ----
+(function buildB1(){
+  [
+    ["Creo que hoy no viene.","Sanırım bugün gelmiyor."],
+    ["Si tengo tiempo, paso a verte.","Vaktim olursa seni görmeye gelirim."],
+    ["Estudio español porque quiero trabajar en Madrid.","Madrid'de çalışmak istediğim için İspanyolca öğreniyorum."],
+    ["Aunque llueve, vamos a dar un paseo.","Yağmur yağsa da yürüyüşe çıkıyoruz."],
+    ["Ya he visto esta película.","Bu filmi zaten gördüm."],
+    ["Ayer volví temprano a casa.","Dün eve erken döndüm."],
+    ["¿Puedes decirme dónde está la estación?","Bana istasyonun nerede olduğunu söyleyebilir misin?"],
+    ["No sé si tiene tiempo hoy.","Bugün vakti var mı bilmiyorum."],
+    ["Después de comer, me fui a dormir.","Yemek yedikten sonra uyumaya gittim."],
+    ["Me gustaría viajar más.","Daha çok seyahat etmek isterdim."],
+    ["Yo en tu lugar no lo haría.","Senin yerinde olsam bunu yapmazdım."],
+    ["Cuanto más practico, mejor me sale.","Ne kadar çok çalışırsam o kadar iyi olur."],
+    ["Este es el hombre que vive a mi lado.","Bu, yanımda oturan adam."],
+    ["Tengo muchas ganas de volver a verte.","Seni tekrar görmeyi dört gözle bekliyorum."],
+    ["Es importante que seamos puntuales.","Dakik olmamız önemli."],
+    ["Se me olvidó cerrar la puerta con llave.","Kapıyı kilitlemeyi unuttum."],
+    ["Actúa como si lo supiera todo.","Sanki her şeyi biliyormuş gibi davranıyor."],
+    ["Tenemos que darnos prisa, si no perderemos el tren.","Acele etmeliyiz, yoksa treni kaçırırız."],
+    ["No estoy seguro de qué hacer.","Ne yapacağımdan emin değilim."],
+    ["Desde que se mudó, lo vemos rara vez.","Taşındığından beri onu nadiren görüyoruz."],
+    ["A pesar del mal tiempo, la excursión estuvo bien.","Kötü havaya rağmen gezi güzeldi."],
+    ["Casi pierdo el autobús.","Neredeyse otobüsü kaçırıyordum."],
+    ["¿Podrías ayudarme, por favor?","Bana yardım edebilir misin lütfen?"],
+    ["He decidido buscar un nuevo trabajo.","Yeni bir iş aramaya karar verdim."],
+    ["Antes de irte, llámame.","Gitmeden önce beni ara."],
+    ["Me alegro de que hayas venido.","Geldiğine sevindim."],
+    ["Depende del tiempo que tengamos.","Bu, ne kadar vaktimiz olduğuna bağlı."],
+    ["No tengo ni idea de por qué está tan enfadado.","Neden bu kadar kızgın olduğu hakkında hiçbir fikrim yok."],
+    ["Si yo fuera tú, dormiría más.","Yerinde olsam daha çok uyurdum."],
+    ["Debo admitir que me equivoqué.","İtiraf etmeliyim ki yanıldım."],
+    ["Tengo tanto que hacer que no sé por dónde empezar.","O kadar çok işim var ki nereden başlayacağımı bilmiyorum."],
+    ["El tiempo debería mejorar mañana.","Yarın havanın düzelmesi bekleniyor."]
+  ].forEach(([es,tr])=>g3(es,tr));
+})();
+
+// ---- B2: üst-orta ----
+(function buildB2(){
+  [
+    ["Si lo hubiera sabido, habría venido antes.","Bunu bilseydim daha erken gelirdim."],
+    ["El proyecto se completó la semana pasada.","Proje geçen hafta tamamlandı."],
+    ["Se debate mucho si tiene sentido.","Bunun mantıklı olup olmadığı çokça tartışılıyor."],
+    ["Según cómo vaya, decidimos más tarde.","Nasıl gideceğine bağlı olarak sonra karar veririz."],
+    ["No lo podría haber hecho mejor.","Bundan daha iyisini yapamazdım."],
+    ["Afirma que no sabía nada de eso.","Bundan haberi olmadığını iddia ediyor."],
+    ["En vez de quejarte, deberías hacer algo.","Yakınmak yerine bir şeyler yapmalısın."],
+    ["Está descartado que nos rindamos.","Pes etmemiz söz konusu bile olamaz."],
+    ["A pesar de todos los esfuerzos, el plan fracasó.","Tüm çabalara rağmen plan başarısız oldu."],
+    ["Me di cuenta de que algo no iba bien.","Bir şeyin yolunda olmadığını fark ettim."],
+    ["Por desgracia, esto no se resuelve tan fácilmente.","Bu maalesef o kadar kolay çözülemez."],
+    ["Cuanto más lo pienso, más complicado se vuelve.","Üzerine ne kadar düşünürsem o kadar karmaşıklaşıyor."],
+    ["Lejos estoy de querer criticarte.","Seni eleştirmekten uzağım."],
+    ["Supongamos que no funciona, ¿entonces qué hacemos?","Diyelim ki olmadı, o zaman ne yaparız?"],
+    ["La propuesta fue aprobada por unanimidad.","Öneri oybirliğiyle kabul edildi."],
+    ["No puedo evitar la impresión de que algo se ha pasado por alto.","Bir şeyin gözden kaçırıldığı izleniminden kurtulamıyorum."],
+    ["Queda por ver cómo evolucionará la situación.","Durumun nasıl gelişeceğini beklemek gerekiyor."],
+    ["Si me lo hubiera pedido, lo habría ayudado.","Bana sorsaydı ona yardım ederdim."],
+    ["Pase lo que pase, estoy de tu lado.","Ne olursa olsun senin yanındayım."],
+    ["Sería aconsejable consultar a un experto.","Bir uzmana danışmak akıllıca olurdu."],
+    ["La decisión fue más difícil de lo que esperaba.","Karar beklediğimden daha zor oldu."],
+    ["Se sospecha que falsificó los documentos.","Belgeleri sahtecilikle düzenlemekten şüpheleniliyor."],
+    ["En retrospectiva, deberíamos haber actuado de otra manera.","Sonradan bakınca farklı davranmalıydık."],
+    ["Todo podría haber sido muy distinto.","Her şey çok farklı olabilirdi."],
+    ["Doy mucha importancia a ser honesto.","Dürüst olmaya çok önem veririm."],
+    ["A menos que surja algo, nos vemos mañana.","Bir şey çıkmazsa yarın görüşürüz."],
+    ["El asunto es más complicado de lo que parece a primera vista.","Mesele ilk bakışta göründüğünden daha karmaşık."],
+    ["Este error se podría haber evitado.","Bu hata önlenebilirdi."],
+    ["No se descarta que los planes cambien.","Planların değişmesi ihtimal dışı değil."],
+    ["Nunca pensé que sería tan difícil.","Bu kadar zor olacağını hiç düşünmemiştim."],
+    ["Al final, lo que importa es lo que realmente quieres.","Sonuçta önemli olan gerçekten ne istediğin."],
+    ["No se dejó disuadir de perseguir su sueño.","Hayalinin peşinden gitmekten vazgeçirilemedi."]
+  ].forEach(([es,tr])=>g4(es,tr));
+})();
+
+// ---- C1: ileri düzey (deyimler) ----
+(function buildC1(){
+  [
+    ["No hay mal que por bien no venga.","Her kötülükte bir hayır vardır."],
+    ["Hizo todo lo posible por ayudarnos.","Bize yardım etmek için elinden geleni yaptı."],
+    ["Eso es harina de otro costal.","O ayrı bir mesele."],
+    ["No tiremos al niño con el agua sucia.","İyiyi kötüyle birlikte harcamayalım."],
+    ["Esto me molesta mucho.","Bu beni çok rahatsız ediyor."],
+    ["Se anda por las ramas.","Lafı dolandırıp duruyor."],
+    ["Es la gota que colma el vaso.","Bu bardağı taşıran son damla."],
+    ["No tengo pelos en la lengua.","Lafımı sakınmam, açık konuşurum."],
+    ["Al fin y al cabo, el éxito depende de muchos factores.","Sonuçta başarı birçok etkene bağlı."],
+    ["No hay que hacer una montaña de un grano de arena.","Pireyi deve yapmamak lazım."],
+    ["Su razonamiento es convincente, pero no del todo sólido.","Argümanı ikna edici ama tam olarak sağlam değil."],
+    ["No quiero exagerar, pero es notable.","Abartmak istemem ama dikkat çekici."],
+    ["El incidente arroja una luz reveladora sobre la situación.","Olay durumu manidar biçimde aydınlatıyor."],
+    ["Conviene analizar la cuestión con matices.","Meseleye incelikle bakmakta fayda var."],
+    ["Debemos distinguir entre causa y efecto.","Neden ile sonucu ayırt etmeliyiz."],
+    ["No se puede meter a todos en el mismo saco.","Herkesi aynı torbaya koyamayız."],
+    ["Dio en el clavo.","Tam üstüne bastı, taşı gediğine koydu."],
+    ["A esta pregunta no se puede responder de forma general.","Bu soru toptan bir cevapla yanıtlanamaz."],
+    ["En conjunto, estoy satisfecho.","Genel olarak memnunum."],
+    ["Esto hay que tomarlo con pinzas.","Bu ihtiyatla karşılanmalı."],
+    ["La decisión se tomó tras una madura reflexión.","Karar uzun uzun düşünüldükten sonra verildi."],
+    ["Se pegó un tiro en el pie.","Kendi ayağına kurşun sıktı."],
+    ["Hay que llamar a las cosas por su nombre.","İşleri adıyla söylemek gerekir."],
+    ["Es más fácil decirlo que hacerlo.","Bunu söylemek yapmaktan kolay."],
+    ["Aquí nos movemos sobre terreno resbaladizo.","Burada kaygan bir zeminde ilerliyoruz."],
+    ["Sus palabras me dieron que pensar.","Sözleri beni düşünceye sevk etti."],
+    ["Con eso no se hizo ningún favor.","Bununla kendine iyilik etmedi."],
+    ["Es hora de hacer balance.","Muhasebe yapmanın zamanı geldi."],
+    ["Eso escapa a mi conocimiento.","Bu benim bilgim dışında."],
+    ["Deberíamos aprovechar la ocasión.","Fırsatı değerlendirmeliyiz."],
+    ["Tiende a restar importancia a las cosas.","İşleri hafife alma eğilimi var."],
+    ["Esto plantea más preguntas de las que responde.","Bu, çözdüğünden daha çok soru doğuruyor."]
+  ].forEach(([es,tr])=>g5(es,tr));
+})();
+
+// ---- C2: ustalık ----
+(function buildC2(){
+  [
+    ["Quien ríe último, ríe mejor.","Son gülen iyi güler."],
+    ["Poco a poco se anda lejos.","Damlaya damlaya göl olur."],
+    ["La práctica hace al maestro.","Meşk ustayı yaratır."],
+    ["Vísteme despacio que tengo prisa.","Acele işe şeytan karışır."],
+    ["No dejes para mañana lo que puedas hacer hoy.","Bugünün işini yarına bırakma."],
+    ["No por mucho madrugar amanece más temprano.","Erken kalkmakla iş bitmez, her şey vaktinde olur."],
+    ["Su discurso confirió al debate cierta profundidad.","Konuşması tartışmaya belli bir derinlik kattı."],
+    ["La novela es, en el fondo, una meditación sobre la fugacidad.","Roman özünde geçicilik üzerine bir tefekkür."],
+    ["Ese matiz suele perderse en la traducción.","Bu incelik çeviride çoğu zaman kaybolur."],
+    ["Su silencio decía más que mil palabras.","Sessizliği bin sözden fazlasını anlatıyordu."],
+    ["La distinción es sutil, pero en absoluto insignificante.","Ayrım incedir ama asla önemsiz değildir."],
+    ["Posee un olfato casi inquietante para la gente.","İnsanlara dair neredeyse ürkütücü bir sezgisi var."],
+    ["Su éxito fue la culminación de años de esfuerzo silencioso.","Başarısı yılların sessiz emeğinin doruk noktasıydı."],
+    ["La reforma no hizo más que tapar las grietas.","Reform çatlakların üstünü örtmekten öteye geçmedi."],
+    ["Es la encarnación de la competencia discreta.","O, sessiz yetkinliğin ta kendisi."],
+    ["La verdad era más complicada de lo que parecía.","Gerçek göründüğünden daha karmaşıktı."],
+    ["Entre la confianza y la arrogancia hay una línea muy fina.","Özgüven ile kibir arasında ince bir çizgi var."],
+    ["Su legado sigue siendo controvertido.","Mirası tartışmalı olmaya devam ediyor."],
+    ["Lo que queda sin decir suele ser lo más revelador.","Söylenmeyen şey çoğu zaman en çok şey ele verendir."],
+    ["La ironía no se le escapó a nadie en la sala.","İroni odadaki kimsenin gözünden kaçmadı."],
+    ["Manejó la crisis con absoluto dominio.","Krizi kusursuz bir hâkimiyetle atlattı."],
+    ["La complacencia es el camino más seguro hacia el declive.","Rehavet çöküşe giden en kesin yoldur."],
+    ["Su prosa es austera y, sin embargo, cada palabra está en su sitio.","Nesri yalın ama her kelime tam yerinde."],
+    ["El debate generó más calor que luz.","Tartışma aydınlatmaktan çok gerginlik üretti."],
+    ["Nada podía quebrantar su convicción.","Hiçbir şey inancını sarsamadı."],
+    ["Su ambición, por admirable que fuera, rozaba la crueldad.","Hırsı, ne kadar takdire şayan olsa da, acımasızlığa yaklaşıyordu."],
+    ["La novela se resiste a cualquier clasificación fácil.","Roman her türlü kolay sınıflandırmaya direniyor."],
+    ["En retrospectiva, la decisión fue una jugada maestra.","Geriye bakınca karar bir ustalık hamlesiydi."],
+    ["Una verdad a medias suele ser más peligrosa que una mentira.","Yarım gerçek çoğu zaman bir yalandan daha tehlikelidir."],
+    ["Recibió la acusación con una frialdad de acero.","Suçlamayı çelik gibi bir soğukkanlılıkla karşıladı."],
+    ["En el conjunto de las cosas, el revés era insignificante.","İşin bütününde bu aksilik önemsizdi."],
+    ["Su agudeza era tan afilada como despiadada.","Hazırcevaplığı hem keskin hem acımasızdı."]
+  ].forEach(([es,tr])=>g6(es,tr));
+})();
+
 function buildLevel(base, gen){
   const seen = new Set(); const out = [];
   base.concat(gen).forEach(x=>{
@@ -420,7 +580,7 @@ function buildLevel(base, gen){
   });
   return out;
 }
-const FULL = { A1: buildLevel(DATA.A1, G.A1), A2: buildLevel(DATA.A2, G.A2) };
+const FULL = { A1: buildLevel(DATA.A1, G.A1), A2: buildLevel(DATA.A2, G.A2), B1: buildLevel([], G.B1), B2: buildLevel([], G.B2), C1: buildLevel([], G.C1), C2: buildLevel([], G.C2) };
 
 
 const CONTRACTIONS = {};
@@ -491,6 +651,10 @@ const els = {
   nextBtn: document.getElementById("nextBtn"),
   tabA1: document.getElementById("tabA1"),
   tabA2: document.getElementById("tabA2"),
+  tabB1: document.getElementById("tabB1"),
+  tabB2: document.getElementById("tabB2"),
+  tabC1: document.getElementById("tabC1"),
+  tabC2: document.getElementById("tabC2"),
   listenBtn: document.getElementById("listenBtn"),
   notice: document.getElementById("notice"),
   streak: document.getElementById("streak"),
@@ -528,7 +692,7 @@ function loadSentence(){
   els.micHint.classList.remove("interim");
 }
 
-const TABS = { A1: els.tabA1, A2: els.tabA2 };
+const TABS = { A1: els.tabA1, A2: els.tabA2, B1: els.tabB1, B2: els.tabB2, C1: els.tabC1, C2: els.tabC2 };
 function setLevel(lv){
   level = lv;
   Object.keys(TABS).forEach(k=>{
